@@ -4,8 +4,8 @@ const bodyParser = require('body-parser')
 var cors = require('cors')
 const app = express();
 app.use(bodyParser.json())
-app.use(cors());
 app.use(bodyParser.urlencoded())
+app.use(cors());
 const { ObjectId } = require('mongodb');
 const password = "LwBJhhWJLevz2ZlL"
 const userName = "hridoynew"
@@ -37,13 +37,7 @@ async function run() {
             const cursor = await coll.find({}).toArray();
             res.send(cursor)
         });
-
-        //post here
-        app.post('/addProduct', async (req, res) => {
-            const product = req.body
-            await coll.insertMany([product])
-            res.redirect('/')
-        });
+        //delete here
         app.delete('/delete/:id', (req, res) => {
             const id = req.params.id
             coll.deleteOne({ _id: new ObjectId(id) })
@@ -52,7 +46,21 @@ async function run() {
 
                 })
         });
+        //post here
+        app.post('/addProduct', async (req, res) => {
+            const product = req.body
+            await coll.insertMany([product])
+            res.redirect('/')
+        });
 
+        // load whoice product is update ..
+        app.get('/product/:id', async (req, res) => {
+            const collectionItem = await coll.find({ _id: new ObjectId(req.params.id) }).toArray();
+            res.send(collectionItem)
+            
+        });
+
+        //update product here .. 
         app.patch('/update/:id', async (req, res) => {
             const filter = { _id: new ObjectId(req.params.id) };
             const updateDoc = {
@@ -67,13 +75,7 @@ async function run() {
                 res.send(result.modifiedCount > 0);
             })
         })
-
-        app.get('/product/:id', async (req, res) => {
-            const collectionItem = await coll.find({ _id: new ObjectId(req.params.id) }).toArray();
-            res.send(collectionItem)
-
-        });
-
+        
     } finally {
 
     }

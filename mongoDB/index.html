@@ -10,7 +10,6 @@
 
     <style>
         .details-section {
-            /* gap: 10px ; */
             align-items: center;
             justify-content: space-between;
         }
@@ -69,18 +68,18 @@
                 })
         }
         productsContainer()
-        const handleOnClick = (event,id) => {
+        const handleOnClick = (event, id) => {
             fetch('/delete/' + id, {
                 method: 'delete'
             })
                 .then(response => response.json())
                 .then(data => {
                     if (data) {
-                       event.target.parentNode.remove()
+                        event.target.parentNode.remove()
                     }
                 })
                 .catch(error => console.log(error))
-            
+
 
 
 
@@ -119,8 +118,8 @@
                 .then((response) => response.json())
                 .then(data => {
                     if (data) {
-                       productsContainer();
-                       document.getElementById('edit-section').innerHTML = '';
+                        productsContainer();
+                        document.getElementById('edit-section').innerHTML = '';
                     }
                 })
                 .catch(error => console.log(error))
